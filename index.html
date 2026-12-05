@@ -29,15 +29,17 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=1">
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<script>try{if(sessionStorage.getItem("sb-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Somos Burger", "url": "https://somos-burger.nexlyr.solutions/", "image": "https://somos-burger.nexlyr.solutions/assets/img/somos-burger-logo.png", "logo": "https://somos-burger.nexlyr.solutions/icon-512.png", "telephone": "+54 9 11 7307-6233", "servesCuisine": ["Hamburguesas", "Comida rápida"], "slogan": "Somos los de siempre, los del barrio", "address": {"@type": "PostalAddress", "addressLocality": "Libertad", "addressRegion": "Partido de Merlo, Buenos Aires", "addressCountry": "AR"}, "areaServed": "Libertad, Merlo", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday", "Sunday"], "opens": "19:00", "closes": "00:30"}], "hasMenu": "https://somos-burger.nexlyr.solutions/carta", "acceptsReservations": false, "sameAs": ["https://www.instagram.com/somosburger_/"]}</script>
 </head>
 <body data-page="index">
+<div class="intro" data-intro aria-hidden="true"><div class="intro__inner"><img src="/assets/img/somos-burger-logo-sm.webp" alt="" width="260" height="198"><div class="intro__bar"><i></i></div></div></div>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header" data-header>
   <div class="wrap site-header__inner">
-    <a class="brand" href="/" aria-label="Somos Burger — inicio"><img src="/assets/img/somos-burger-logo.webp" alt="Somos Burger" width="612" height="460"></a>
+    <a class="brand" href="/" aria-label="Somos Burger — inicio"><img src="/assets/img/somos-burger-logo-sm.webp" alt="Somos Burger" width="260" height="198"></a>
     <nav class="nav" aria-label="Principal"><a href="/" aria-current="page">Inicio</a><a href="/carta">La Carta</a><a href="/promos">Promos</a><a href="/nosotros">El Barrio</a><a href="/contacto">Contacto</a></nav>
     <div class="header-actions">
       <span class="status" data-status><span class="status__dot"></span><span data-status-text>Jue a Dom · 19 a 00:30</span></span>
@@ -50,7 +52,7 @@
 
 <div class="panel nav-panel" id="nav-panel" data-panel="menu" role="dialog" aria-label="Menú">
   <div class="panel__head"><span class="panel__title">Menú</span><button class="panel__close" type="button" data-panel-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="panel__body">
+  <div class="panel__body" data-lenis-prevent>
     <nav class="nav-panel__links" aria-label="Menú móvil"><a href="/" aria-current="page">Inicio<span>La casa</span></a><a href="/carta">La Carta<span>Burgers y papas</span></a><a href="/promos">Promos<span>Combos para 2</span></a><a href="/nosotros">El Barrio<span>Quiénes somos</span></a><a href="/contacto">Contacto<span>Horarios y pedidos</span></a></nav>
     <div class="nav-panel__foot">
       <a class="btn btn--block" href="https://wa.me/5491173076233?text=Hola%20Somos%20Burger%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4Z"/></svg>Pedir por WhatsApp</a>
@@ -61,7 +63,7 @@
 
 <div class="panel order-panel" id="order-panel" data-panel="order" role="dialog" aria-label="Tu pedido">
   <div class="panel__head"><span class="panel__title">Tu pedido</span><button class="panel__close" type="button" data-panel-close aria-label="Cerrar pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="panel__body" data-order-body></div>
+  <div class="panel__body" data-order-body data-lenis-prevent></div>
 </div>
 
 <main id="main">
@@ -78,15 +80,35 @@
       </div>
       <div class="hero__meta"><span><b>Jue a Dom</b> · 19 a 00:30 hs</span><span><b>Libertad</b> · Merlo, Bs. As.</span></div>
     </div>
-    <div class="hero__art">
-      <img class="hero__burger" src="/assets/img/la-doble-queso.webp" alt="La Doble Queso de Somos Burger con papas fritas" width="931" height="484" fetchpriority="high">
-      <img class="hero__mascot" src="/assets/img/somos-mascota.webp" alt="" width="335" height="284">
-      <div class="hero__tag">La Doble Queso<small>Doble carne · doble cheddar</small></div>
+    <div class="hero__art" data-3d-host>
+      <img class="hero__fallback" src="/assets/img/la-doble-queso.webp" alt="La Doble Queso de Somos Burger con papas fritas" width="1600" height="831" fetchpriority="high">
+      <canvas class="hero__canvas" data-hero-3d role="img" aria-label="Hamburguesa 3D de Somos Burger con anteojos de sol, rodeada de fuego"></canvas>
+      <div class="hero__hint mono" aria-hidden="true"><i></i>Arrastrá para girarla</div>
     </div>
   </div>
-  <a class="scroll-cue mono" href="#burgers"><span>Bajá</span><i></i></a>
+  <svg class="flames" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140 L0 96 Q7 66 20 30 Q42 70 49 96 Q58 56 74 7 Q99 60 108 96 Q114 80 120 60 Q141 82 147 96 Q156 67 170 31 Q197 70 206 96 Q213 63 230 22 Q247 66 254 96 Q261 78 276 55 Q292 80 299 96 Q306 82 322 65 Q339 84 346 96 Q354 73 368 44 Q389 75 397 96 Q405 67 426 31 Q442 70 450 96 Q456 64 474 25 Q483 68 489 96 Q499 69 519 37 Q545 72 555 96 Q562 56 580 8 Q597 61 604 96 Q610 66 616 30 Q637 70 643 96 Q651 66 677 29 Q687 69 695 96 Q702 60 723 16 Q734 64 741 96 Q749 59 773 13 Q785 63 793 96 Q800 70 816 39 Q830 73 837 96 Q844 81 856 63 Q880 83 887 96 Q892 57 905 9 Q918 61 923 96 Q933 56 958 8 Q980 61 990 96 Q996 72 1006 43 Q1027 75 1033 96 Q1042 72 1069 43 Q1084 75 1093 96 Q1101 73 1122 45 Q1136 76 1144 96 Q1153 65 1172 27 Q1196 68 1205 96 Q1213 78 1225 56 Q1251 80 1259 96 Q1266 68 1282 33 Q1300 71 1307 96 Q1313 64 1324 26 Q1342 68 1348 96 Q1356 57 1366 10 Q1392 62 1400 96 Q1405 63 1412 23 Q1431 67 1436 96 Q1444 65 1454 27 Q1480 68 1488 96 L1440 140 Z"/></svg>
 </section>
 <div class="ticker " aria-hidden="true"><div class="ticker__track"><span>Jueves a domingo</span><span>19 a 00:30 hs</span><span>Libertad, Merlo</span><span>Pedidos por WhatsApp</span><span>Somos los del barrio</span><span>Combo Soberanía $12.000</span><span>Jueves a domingo</span><span>19 a 00:30 hs</span><span>Libertad, Merlo</span><span>Pedidos por WhatsApp</span><span>Somos los del barrio</span><span>Combo Soberanía $12.000</span></div></div>
+
+<section class="anatomy" data-anatomy aria-labelledby="anatomia-title">
+  <div class="anatomy__sticky">
+    <div class="wrap anatomy__head">
+      <h2 class="display h2" id="anatomia-title">Anatomía de la <span class="gold">Doble Queso</span></h2>
+      <p class="lede">Bajá despacio: la desarmamos capa por capa.</p>
+    </div>
+    <img class="anatomy__fallback" src="/assets/img/la-doble-queso.webp" alt="La Doble Queso: doble medallón de carne y doble cheddar fundido" width="1600" height="831" loading="lazy">
+    <canvas class="anatomy__canvas" aria-hidden="true"></canvas>
+    <ol class="anatomy__labels" aria-label="Capas de La Doble Queso">
+      <li data-layer="5"><b>Pan</b></li>
+      <li data-layer="4"><b>Cheddar fundido</b><span>Doble cheddar</span></li>
+      <li data-layer="3"><b>Medallón de carne</b></li>
+      <li data-layer="2"><b>Cheddar fundido</b></li>
+      <li data-layer="1"><b>Medallón de carne</b><span>Doble medallón</span></li>
+      <li data-layer="0"><b>Pan</b></li>
+    </ol>
+    <div class="wrap anatomy__cta"><button class="btn add-btn" type="button" data-add="doble-queso" data-kind="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar</button><a class="btn btn--ghost" href="https://wa.me/5491173076233?text=Hola%21%20Quiero%20pedir%20La%20Doble%20Queso%20%F0%9F%8D%94" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4Z"/></svg>Pedir esta</a></div>
+  </div>
+</section>
 
 <section class="section" id="burgers">
   <div class="wrap">
@@ -95,7 +117,7 @@
       <a class="link-arrow" href="/carta">Toda la carta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <article class="dish reveal">
-      <div class="dish__media"><span class="dish__ghost" aria-hidden="true">Doble</span><img src="/assets/img/la-doble-queso.webp" alt="La Doble Queso: doble medallón y doble cheddar" width="931" height="484" loading="lazy"></div>
+      <div class="dish__media"><span class="dish__ghost" aria-hidden="true">Doble</span><img src="/assets/img/la-doble-queso.webp" alt="La Doble Queso: doble medallón y doble cheddar" width="1600" height="831" loading="lazy"></div>
       <div class="dish__copy">
         <h3 class="display dish__name">La Doble<br><span class="gold">Queso</span></h3>
         <ul class="ingredients"><li>Doble medallón de carne</li><li>Doble cheddar fundido</li></ul>
@@ -103,7 +125,7 @@
       </div>
     </article>
     <article class="dish dish--flip reveal">
-      <div class="dish__media"><span class="dish__ghost" aria-hidden="true">Broke</span><img src="/assets/img/la-broke.webp" alt="La Broke: panceta caramelizada, aros de cebolla y barbacoa picante" width="1046" height="506" loading="lazy"></div>
+      <div class="dish__media"><span class="dish__ghost" aria-hidden="true">Broke</span><img src="/assets/img/la-broke.webp" alt="La Broke: panceta caramelizada, aros de cebolla y barbacoa picante" width="1600" height="773" loading="lazy"></div>
       <div class="dish__copy">
         <h3 class="display dish__name">La <span class="ember">Broke</span></h3>
         <ul class="ingredients"><li>Panceta caramelizada</li><li>Aros de cebolla</li><li>Barbacoa picante</li></ul>
@@ -144,7 +166,7 @@
 
 <section class="section" style="padding-top:0">
   <div class="wrap barrio">
-    <div class="barrio__art reveal"><img src="/assets/img/somos-burger-logo.webp" alt="La mascota de Somos Burger, una hamburguesa en llamas con anteojos de sol" width="612" height="460" loading="lazy"></div>
+    <div class="barrio__art reveal"><img src="/assets/img/somos-burger-logo.webp" alt="La mascota de Somos Burger, una hamburguesa en llamas con anteojos de sol" width="1100" height="836" loading="lazy"></div>
     <div class="reveal" style="display:grid;gap:var(--space-5);justify-items:start">
       <p class="display barrio__quote">Somos los de siempre, <span class="ember">los del barrio.</span></p>
       <a class="link-arrow" href="/nosotros">Conocé el barrio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -178,7 +200,7 @@
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <img src="/assets/img/somos-burger-logo.webp" alt="Somos Burger" width="612" height="460" loading="lazy">
+        <img src="/assets/img/somos-burger-logo.webp" alt="Somos Burger" width="1100" height="836" loading="lazy">
         <p>Somos los de siempre, los del barrio. Hamburguesas en Libertad, Merlo.</p>
       </div>
       <div class="footer__col"><h3>Páginas</h3><ul><li><a href="/">Inicio</a></li><li><a href="/carta">La Carta</a></li><li><a href="/promos">Promos</a></li><li><a href="/nosotros">El Barrio</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
@@ -207,7 +229,7 @@
     <div class="chat__who"><b>Somos Bot</b><span>Responde al toque</span></div>
     <button class="panel__close" type="button" data-chat-close aria-label="Cerrar chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="chat__log" data-chat-log aria-live="polite"></div>
+  <div class="chat__log" data-chat-log aria-live="polite" data-lenis-prevent></div>
   <div class="chat__chips" data-chat-chips></div>
   <form class="chat__form" data-chat-form autocomplete="off">
     <label class="sr-only" for="chat-input">Escribí tu pregunta</label>
@@ -215,9 +237,18 @@
     <button class="chat__send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
 </section>
+<nav class="dock" aria-label="Accesos rápidos">
+  <a class="dock__item" href="/carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16M5 9a7 5 0 0 1 14 0M4 13h16M5 16h14l-1 3H6l-1-3Z"/></svg><span>Carta</span></a>
+  <a class="dock__item" href="/promos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7Z"/><path d="M7 21h10"/></svg><span>Promos</span></a>
+  <button class="dock__item dock__item--main" type="button" data-order-toggle aria-expanded="false" aria-controls="order-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Pedido</span><b class="dock__count" data-order-count data-count="0">0</b></button>
+  <a class="dock__item" href="https://wa.me/5491173076233?text=Hola%20Somos%20Burger%21%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%94" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.2-.2-.3-.5-.4Z"/></svg><span>WhatsApp</span></a>
+  <button class="dock__item" type="button" data-chat-toggle aria-expanded="false" aria-controls="chat"><img src="/assets/img/somos-mascota.webp" alt="" width="26" height="26"><span>Ayuda</span></button>
+</nav>
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-<script src="/assets/js/data.js?v=1"></script>
-<script src="/assets/js/site.js?v=1" defer></script>
+<script src="/assets/js/lenis.min.js?v=2" defer></script>
+<script src="/assets/js/data.js?v=2"></script>
+<script src="/assets/js/site.js?v=2" defer></script>
+<script type="module" src="/assets/js/burger3d.js?v=2"></script>
 </body>
 </html>

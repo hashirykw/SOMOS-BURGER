@@ -19,6 +19,37 @@
   /* ---------------- year ---------------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* ---------------- intro ---------------- */
+  const intro = $("[data-intro]");
+  if (intro && !document.documentElement.classList.contains("no-intro")) {
+    const t0 = performance.now();
+    const done = () => {
+      const wait = Math.max(0, 950 - (performance.now() - t0));
+      setTimeout(() => { intro.classList.add("is-done"); try { sessionStorage.setItem("sb-intro", "1"); } catch {} }, wait);
+    };
+    if (document.readyState === "complete") done(); else window.addEventListener("load", done, { once: true });
+    setTimeout(() => intro.classList.add("is-done"), 2600);
+  }
+
+  /* ---------------- smooth scroll ---------------- */
+  let lenis = null;
+  window.addEventListener("DOMContentLoaded", () => {
+    if (reduce || !window.Lenis || window.matchMedia("(pointer: coarse)").matches) return;
+    lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true, wheelMultiplier: 0.95 });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.addEventListener("click", (ev) => {
+      const a = ev.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href");
+      if (id.length < 2) return;
+      const el = $(id);
+      if (!el) return;
+      ev.preventDefault();
+      lenis.scrollTo(el, { offset: -(header ? header.offsetHeight + 12 : 0) });
+    });
+  });
+
   /* ---------------- header on scroll ---------------- */
   const header = $("[data-header]");
   const onScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -61,21 +92,22 @@
   setInterval(paintStatus, 60000);
 
   /* ---------------- panels (menu + pedido) — compact dropdowns ---------------- */
-  const toggles = { menu: $("[data-menu-toggle]"), order: $("[data-order-toggle]") };
+  const toggles = { menu: $$("[data-menu-toggle]"), order: $$("[data-order-toggle]") };
+  const firstVisible = (arr) => arr.find((b) => b.offsetParent !== null) || arr[0];
   const panels = { menu: $('[data-panel="menu"]'), order: $('[data-panel="order"]') };
   let openPanel = null;
   function setPanel(name) {
     Object.keys(panels).forEach((k) => {
       const on = k === name;
       panels[k] && panels[k].classList.toggle("is-open", on);
-      toggles[k] && toggles[k].setAttribute("aria-expanded", String(on));
+      (toggles[k] || []).forEach((b) => b.setAttribute("aria-expanded", String(on)));
     });
-    if (toggles.menu) toggles.menu.setAttribute("aria-label", name === "menu" ? "Cerrar menú" : "Abrir menú");
+    toggles.menu.forEach((b) => b.setAttribute("aria-label", name === "menu" ? "Cerrar menú" : "Abrir menú"));
     openPanel = name;
     if (name) { closeChat(); const first = $("a, button, textarea", panels[name].querySelector(".panel__body")); first && setTimeout(() => first.focus({ preventScroll: true }), 60); }
   }
-  Object.entries(toggles).forEach(([k, btn]) => btn && btn.addEventListener("click", (ev) => { ev.stopPropagation(); setPanel(openPanel === k ? null : k); }));
-  $$("[data-panel-close]").forEach((b) => b.addEventListener("click", () => { const k = openPanel; setPanel(null); toggles[k] && toggles[k].focus(); }));
+  Object.entries(toggles).forEach(([k, btns]) => btns.forEach((btn) => btn.addEventListener("click", (ev) => { ev.stopPropagation(); setPanel(openPanel === k ? null : k); })));
+  $$("[data-panel-close]").forEach((b) => b.addEventListener("click", () => { const k = openPanel; setPanel(null); k && firstVisible(toggles[k]).focus(); }));
   document.addEventListener("click", (ev) => {
     if (!openPanel) return;
     const p = panels[openPanel];
@@ -83,8 +115,8 @@
   });
   document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape") return;
-    if (openPanel) { const k = openPanel; setPanel(null); toggles[k] && toggles[k].focus(); }
-    if (chat && chat.classList.contains("is-open")) { closeChat(); chatFab && chatFab.focus(); }
+    if (openPanel) { const k = openPanel; setPanel(null); firstVisible(toggles[k]).focus(); }
+    if (chat && chat.classList.contains("is-open")) { closeChat(); firstVisible(chatFabs).focus(); }
   });
   window.addEventListener("resize", () => { if (openPanel === "menu" && window.innerWidth > 1100) setPanel(null); });
 
@@ -103,7 +135,7 @@
   let order = store.get("somos-order", {});
   let note = store.get("somos-note", "");
   Object.keys(order).forEach((k) => { if (!D.items[k] || order[k] < 1) delete order[k]; });
-  const countEl = $("[data-order-count]");
+  const countEls = $$("[data-order-count]");
   const body = $("[data-order-body]");
 
   function save() { store.set("somos-order", order); store.set("somos-note", note); }
@@ -126,7 +158,7 @@
   }
   function render() {
     const q = totalQty();
-    if (countEl) { countEl.textContent = q; countEl.dataset.count = q; }
+    countEls.forEach((c) => { c.textContent = q; c.dataset.count = q; });
     $$("[data-add]").forEach((b) => b.classList.toggle("is-added", !!order[b.dataset.add]));
     if (!body) return;
     if (!q) {
@@ -174,8 +206,7 @@
     const id = b.dataset.add;
     if (!D.items[id]) return;
     add(id, 1);
-    const t = toggles.order;
-    if (t) { t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); }
+    toggles.order.forEach((t) => { t.classList.remove("bump"); void t.offsetWidth; t.classList.add("bump"); });
     showToast(`✓ ${esc(D.items[id].name)} agregado <button type="button" data-open-order>Ver pedido</button>`);
     const o = $("[data-open-order]", toast);
     o && o.addEventListener("click", (e2) => { e2.stopPropagation(); toast.classList.remove("is-on"); setPanel("order"); });
@@ -248,7 +279,8 @@
 
   /* ================= CHAT ================= */
   const chat = $("[data-chat]");
-  const chatFab = $("[data-chat-toggle]");
+  const chatFabs = $$("[data-chat-toggle]");
+  const chatFab = chatFabs[0];
   const log = $("[data-chat-log]");
   const chipsEl = $("[data-chat-chips]");
   const form = $("[data-chat-form]");
@@ -258,7 +290,7 @@
     if (!chat) return;
     setPanel(null);
     chat.classList.add("is-open");
-    chatFab.setAttribute("aria-expanded", "true");
+    chatFabs.forEach((b) => b.setAttribute("aria-expanded", "true"));
     nudge && nudge.classList.remove("is-on");
     store.set("somos-chat-seen", 1);
     if (!started) { started = true; greet(); }
@@ -267,11 +299,11 @@
   function closeChat() {
     if (!chat || !chat.classList.contains("is-open")) return;
     chat.classList.remove("is-open");
-    chatFab.setAttribute("aria-expanded", "false");
+    chatFabs.forEach((b) => b.setAttribute("aria-expanded", "false"));
   }
-  chatFab && chatFab.addEventListener("click", (ev) => { ev.stopPropagation(); chat.classList.contains("is-open") ? closeChat() : openChat(); });
-  $("[data-chat-close]") && $("[data-chat-close]").addEventListener("click", () => { closeChat(); chatFab.focus(); });
-  document.addEventListener("click", (ev) => { if (chat && chat.classList.contains("is-open") && !chat.contains(ev.target) && !chatFab.contains(ev.target) && !ev.target.closest("[data-toast]")) closeChat(); });
+  chatFabs.forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); chat.classList.contains("is-open") ? closeChat() : openChat(); }));
+  $("[data-chat-close]") && $("[data-chat-close]").addEventListener("click", () => { closeChat(); firstVisible(chatFabs).focus(); });
+  document.addEventListener("click", (ev) => { if (chat && chat.classList.contains("is-open") && !chat.contains(ev.target) && !ev.target.closest("[data-chat-toggle]") && !ev.target.closest("[data-toast]")) closeChat(); });
 
   const nudge = $("[data-chat-nudge]");
   if (nudge && !store.get("somos-chat-seen", 0)) {
