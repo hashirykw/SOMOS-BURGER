@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somos-burger.nexlyr.solutions/sitemap.xml
